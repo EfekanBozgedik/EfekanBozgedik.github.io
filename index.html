@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Efekan Bozgedik</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #e6edf5;
+  background-color: #0d1a2e;
+  background-image: url("arkaplan.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  image-rendering: pixelated;
+}
+a {
+  color: #7fd3ff;
+}
+#sayfa {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 0 15px;
+}
+.panel {
+  background-color: rgba(10, 20, 40, 0.82);
+  border: 2px solid #3b6491;
+  padding: 20px 28px;
+  margin-bottom: 20px;
+}
+
+/* profil kısmı */
+#profil {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+#profil img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 4px solid #7fd3ff;
+}
+#profil h1 {
+  font-family: "Press Start 2P", monospace;
+  font-size: 24px;
+  margin: 0 0 12px 0;
+  color: white;
+}
+#profil p {
+  margin: 4px 0;
+  color: #b9c8d8;
+}
+.butonlar {
+  margin-top: 14px;
+}
+.butonlar a {
+  display: inline-block;
+  padding: 6px 14px;
+  margin: 4px 8px 4px 0;
+  border: 2px solid #7fd3ff;
+  color: #7fd3ff;
+  text-decoration: none;
+  font-size: 14px;
+}
+.butonlar a:hover {
+  background-color: #7fd3ff;
+  color: #0d1a2e;
+}
+
+/* menü */
+#menu {
+  text-align: center;
+  padding: 12px;
+}
+#menu a {
+  color: white;
+  text-decoration: none;
+  margin: 0 12px;
+}
+#menu a:hover {
+  color: #7fd3ff;
+}
+
+h2 {
+  color: #7fd3ff;
+  margin-top: 0;
+  border-bottom: 2px solid #3b6491;
+  padding-bottom: 6px;
+}
+.not {
+  color: #b9c8d8;
+  font-style: italic;
+  margin-top: -6px;
+}
+
+/* deneyim */
+.deneyim {
+  border-left: 3px solid #7fd3ff;
+  padding: 2px 0 2px 18px;
+  margin-bottom: 18px;
+}
+.deneyim-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.deneyim h3 {
+  margin: 0;
+  font-size: 16px;
+  color: white;
+}
+.sure {
+  color: #ffcf6e;
+  font-size: 13px;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+.yer {
+  color: #7fd3ff;
+  font-size: 13px;
+}
+.deneyim p {
+  margin: 4px 0 0 0;
+}
+
+/* kutular */
+.kutular {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.kutular.uclu {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.kutu {
+  background-color: rgba(59, 100, 145, 0.25);
+  border: 1px solid #3b6491;
+  padding: 10px 16px;
+}
+.kutu h3 {
+  margin: 0 0 6px 0;
+  font-size: 16px;
+  color: #ffcf6e;
+}
+.kutu h4 {
+  margin: 10px 0 6px 0;
+  font-size: 14px;
+  color: white;
+}
+.kutu p {
+  margin: 0;
+}
+.kutu ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.sehir {
+  display: inline-block;
+  padding: 1px 9px;
+  margin: 0 4px 6px 0;
+  border: 1px solid #7fd3ff;
+  font-size: 13px;
+}
+
+/* projeler */
+.alt-baslik {
+  color: #ffcf6e;
+  font-size: 15px;
+  margin: 18px 0 10px 0;
+}
+.proje {
+  border-bottom: 1px dashed #3b6491;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.proje:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+.proje h3 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: white;
+}
+.etiket {
+  display: inline-block;
+  font-size: 12px;
+  padding: 1px 8px;
+  margin-right: 6px;
+  background-color: #3b6491;
+  color: white;
+}
+
+/* iletişim */
+.eposta {
+  font-size: 14px;
+  word-break: break-all;
+}
+#kopyalaBtn {
+  margin-top: 8px;
+  background: none;
+  border: 1px solid #7fd3ff;
+  color: #7fd3ff;
+  padding: 3px 10px;
+  cursor: pointer;
+  font-family: inherit;
+}
+#kopyalaBtn:hover {
+  background-color: #7fd3ff;
+  color: #0d1a2e;
+}
+
+#alt {
+  text-align: center;
+  font-size: 13px;
+  color: #b9c8d8;
+  padding-bottom: 20px;
+}
+
+/* telefon için */
+@media (max-width: 650px) {
+  #profil {
+    flex-direction: column;
+    text-align: center;
+  }
+  #profil h1 {
+    font-size: 18px;
+  }
+  .kutular, .kutular.uclu {
+    grid-template-columns: 1fr;
+  }
+  #menu a {
+    display: inline-block;
+    margin: 4px 8px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="sayfa">
+
+  <!-- PROFİL -->
+  <div class="panel" id="profil">
+    <img src="pp.png" alt="Profil fotoğrafı">
+    <div>
+      <h1>Efekan Bozgedik</h1>
+      <p>Bilgisayar Mühendisliği Öğrencisi | Siber Güvenlik &amp; Yapay Zeka</p>
+      <p>İstanbul, Türkiye</p>
+      <p>efekanbozgedik@gmail.com</p>
+      <div class="butonlar">
+        <a href="https://github.com/EfekanBozgedik" target="_blank">GitHub</a>
+        <a href="https://www.instagram.com/efekanbozgedik/" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENÜ -->
+  <div class="panel" id="menu">
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#deneyim">Deneyim</a>
+    <a href="#yerler">Yerler</a>
+    <a href="#yetenekler">Yetenekler</a>
+    <a href="#projeler">Projeler</a>
+    <a href="#hobiler">Hobiler</a>
+    <a href="#iletisim">İletişim</a>
+  </div>
+
+  <!-- HAKKIMDA -->
+  <div class="panel" id="hakkimda">
+    <h2>Hakkımda</h2>
+    <p>İstanbul Esenyurt Üniversitesi'nde Bilgisayar Mühendisliği son sınıf öğrencisiyim. İlgi alanım
+    ağırlıklı olarak siber güvenlik ve yapay zeka. Bitirme projemde makine öğrenmesiyle zararlı yazılım
+    tespiti üzerine çalıştım, şu sıralar da ağ saldırıları, savunma yöntemleri ve oyun geliştirmeyle uğraşıyorum.</p>
+    <p>Farklı şehirlerde yaşadığım için yeni yerler görmeyi ve farklı insanlarla tanışmayı seviyorum.
+    Bilgisayar başında değilsem büyük ihtimalle basket sahasındayım, bisiklet sürüyorum ya da bir sonraki
+    geziyi planlıyorum.</p>
+  </div>
+
+  <!-- DENEYİM -->
+  <div class="panel" id="deneyim">
+    <h2>Deneyim</h2>
+    <div class="deneyim">
+      <div class="deneyim-ust">
+        <h3>Osmaniye Deneyimi</h3>
+        <span class="sure">8 yıl</span>
+      </div>
+      <div class="yer">Osmaniye</div>
+      <p>Kariyerimin en uzun dönemi. Yazın 45 dereceye alışmak ve yer fıstığının her türlüsünü tanımak
+      bu dönemin kazanımları.</p>
+    </div>
+
+    <div class="deneyim">
+      <div class="deneyim-ust">
+        <h3>Yüzücü</h3>
+        <span class="sure">4 yıl</span>
+      </div>
+      <div class="yer">Antalya</div>
+      <p>Antalya'da 4 yıl yaşayıp yüzme öğrenmemek mümkün değil. Denizden çıkmadığım yazlar.</p>
+    </div>
+
+    <div class="deneyim">
+      <div class="deneyim-ust">
+        <h3>Dağcı</h3>
+        <span class="sure">2 yıl</span>
+      </div>
+      <div class="yer">Erzurum</div>
+      <p>Kışın Erzurum'da dışarı çıkmak zaten dağcılık sayılır. Eksi 25 derecede yokuş çıkmak resmi
+      olmayan sertifikam.</p>
+    </div>
+
+    <div class="deneyim">
+      <div class="deneyim-ust">
+        <h3>İlk Yurt Dışı Deneyimi</h3>
+        <span class="sure">2026</span>
+      </div>
+      <div class="yer">Almanya</div>
+      <p>Pasaporta ilk damga. Döndükten sonra listeye birkaç ülke daha ekledim.</p>
+    </div>
+  </div>
+
+  <!-- YERLER -->
+  <div class="panel" id="yerler">
+    <h2>Yaşadığım ve Gezdiğim Yerler</h2>
+    <div class="kutular">
+      <div class="kutu">
+        <h3>Yaşadığım Şehirler</h3>
+        <ul>
+          <li>İstanbul (şu an)</li>
+          <li>Antalya</li>
+          <li>Konya</li>
+          <li>Erzurum</li>
+          <li>Osmaniye</li>
+        </ul>
+      </div>
+      <div class="kutu">
+        <h3>Gezdiğim Yerler</h3>
+        <h4>Yurt Dışı</h4>
+        <span class="sehir">Almanya</span>
+        <h4>Türkiye</h4>
+        <span class="sehir">Antep</span>
+        <span class="sehir">Adana</span>
+        <span class="sehir">Maraş</span>
+        <span class="sehir">Mersin</span>
+        <span class="sehir">Kayseri</span>
+        <span class="sehir">Tokat</span>
+        <span class="sehir">Ankara</span>
+        <span class="sehir">Aksaray</span>
+        <span class="sehir">Eskişehir</span>
+        <span class="sehir">İzmit</span>
+        <span class="sehir">Düzce</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- YETENEKLER -->
+  <div class="panel" id="yetenekler">
+    <h2>Yetenekler</h2>
+    <div class="kutular">
+      <div class="kutu">
+        <h3>Programlama</h3>
+        <ul>
+          <li>Python</li>
+          <li>C</li>
+          <li>HTML / CSS</li>
+          <li>SQL</li>
+        </ul>
+      </div>
+      <div class="kutu">
+        <h3>Siber Güvenlik</h3>
+        <ul>
+          <li>Ağ trafiği analizi (Wireshark)</li>
+          <li>Zararlı yazılım analizi</li>
+          <li>Saldırı ve savunma senaryoları</li>
+        </ul>
+      </div>
+      <div class="kutu">
+        <h3>Yapay Zeka</h3>
+        <ul>
+          <li>Makine öğrenmesi</li>
+          <li>LightGBM</li>
+          <li>Streamlit ile arayüz</li>
+        </ul>
+      </div>
+      <div class="kutu">
+        <h3>Araçlar ve Dil</h3>
+        <ul>
+          <li>Git, GitHub, VS Code</li>
+          <li>Türkçe (ana dil)</li>
+          <li>İngilizce</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJELER -->
+  <div class="panel" id="projeler">
+    <h2>Projeler</h2>
+
+    <h3 class="alt-baslik">Yazılım ve Güvenlik</h3>
+
+    <div class="proje">
+      <h3>Zararlı Yazılım Tespit Sistemi (Bitirme Projesi)</h3>
+      <p>Windows çalıştırılabilir dosyalarını (PE) statik analizle inceleyip zararlı olup olmadığını tahmin
+      eden bir makine öğrenmesi modeli. EMBER veri seti ve LightGBM ile eğittim, Streamlit arayüzünden
+      dosya yükleyip sonucu görmek mümkün.</p>
+      <span class="etiket">Python</span><span class="etiket">LightGBM</span><span class="etiket">Streamlit</span>
+    </div>
+
+    <div class="proje">
+      <h3>Otomatik Ses Ayarlayıcı</h3>
+      <p>Mikrofondan ortam sesini dinleyip bilgisayarın ses seviyesini kendi kendine ayarlayan bir program.
+      Ortamda kurutma makinesi gibi sürekli bir gürültü olduğunda sesi açıyor, biri konuşmaya başladığında
+      ise konuşmayı algılayıp sesi kısıyor.</p>
+      <span class="etiket">Ses İşleme</span><span class="etiket">Otomasyon</span>
+    </div>
+
+    <div class="proje">
+      <h3>TCP SYN Flood ve SYN Cookies Savunması</h3>
+      <p>Siber Güvenlik dersi dönem projesi. SYN Flood saldırısını test ortamında uygulayıp trafiği Wireshark
+      ile inceliyorum ve SYN Cookies savunmasının etkisini ölçüyorum. (Devam ediyor)</p>
+      <span class="etiket">Ağ Güvenliği</span><span class="etiket">Wireshark</span>
+    </div>
+
+    <div class="proje">
+      <h3>SonKale Siber Güvenlik (Web Sitesi)</h3>
+      <p>Web Teknolojileri ve Programlama dersi için hazırladığım, akıllı ev güvenliği yapan hayali bir firmanın
+      sitesi. <a href="https://efekanbozgedik.github.io/sonkale/" target="_blank">Siteyi görüntüle</a></p>
+      <span class="etiket">HTML</span><span class="etiket">CSS</span><span class="etiket">JavaScript</span>
+    </div>
+
+    <h3 class="alt-baslik">Oyun Geliştirme</h3>
+
+    <div class="proje">
+      <h3>AfetHazır</h3>
+      <p>Afete hazırlığı oyunlaştıran bir mobil uygulama konsepti. Grup projesiydi, ben oyun tasarımı
+      kısmını hazırladım: Fogg davranış modeline göre motivasyon, canlı skor tablosu, ödül sistemi,
+      sosyal ve viral özellikler.</p>
+      <span class="etiket">Oyun Tasarımı</span><span class="etiket">Oyunlaştırma</span>
+    </div>
+
+    <div class="proje">
+      <h3>Oyunlar İçin Anlık Çeviri</h3>
+      <p>Cyberpunk 2077'de ekrandaki yazıları OCR ile okuyup Gemini API ile anlık çeviren bir aracı kurdum
+      ve ayarladım. Hız sınırı ve ekran yakalama sorunlarını çözmek işin en uğraştırıcı kısmıydı.</p>
+      <span class="etiket">OCR</span><span class="etiket">Gemini API</span>
+    </div>
+  </div>
+
+  <!-- HOBİLER -->
+  <div class="panel" id="hobiler">
+    <h2>Hobiler</h2>
+    <div class="kutular uclu">
+      <div class="kutu">
+        <h3>Dağcılık</h3>
+        <p>Doğada yürüyüş ve tırmanış.</p>
+      </div>
+      <div class="kutu">
+        <h3>Yüzme</h3>
+        <p>Yazın denizden çıkmam.</p>
+      </div>
+      <div class="kutu">
+        <h3>Basketbol</h3>
+        <p>Fırsat buldukça sahadayım.</p>
+      </div>
+      <div class="kutu">
+        <h3>Masa Tenisi</h3>
+        <p>Rakip arıyorum.</p>
+      </div>
+      <div class="kutu">
+        <h3>Bisiklet</h3>
+        <p>Şehirde de doğada da.</p>
+      </div>
+      <div class="kutu">
+        <h3>Seyahat</h3>
+        <p>Yazın gezmeyi severim. Sırada Japonya ve Finlandiya var.</p>
+      </div>
+      <div class="kutu">
+        <h3>Oyun</h3>
+        <p>Genshin Impact, Cyberpunk 2077 ve hikayesi güçlü oyunlar.</p>
+      </div>
+      <div class="kutu">
+        <h3>Anime</h3>
+        <p>Profildeki Gon'dan tahmin etmişsinizdir.</p>
+      </div>
+      <div class="kutu">
+        <h3>Teknoloji</h3>
+        <p>Donanım ve yeni çıkan teknolojiler.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- İLETİŞİM -->
+  <div class="panel" id="iletisim">
+    <h2>İletişim</h2>
+    <div class="kutular uclu">
+      <div class="kutu">
+        <h3>E-posta</h3>
+        <p class="eposta">efekanbozgedik@gmail.com</p>
+        <button id="kopyalaBtn" onclick="kopyala()">Kopyala</button>
+      </div>
+      <div class="kutu">
+        <h3>Instagram</h3>
+        <p><a href="https://www.instagram.com/efekanbozgedik/" target="_blank">@efekanbozgedik</a></p>
+      </div>
+      <div class="kutu">
+        <h3>GitHub</h3>
+        <p><a href="https://github.com/EfekanBozgedik" target="_blank">EfekanBozgedik</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="alt">
+    &copy; 2026 Efekan Bozgedik
+  </div>
+
+</div>
+
+<script>
+function kopyala() {
+  var buton = document.getElementById("kopyalaBtn");
+  try {
+    navigator.clipboard.writeText("efekanbozgedik@gmail.com");
+    buton.innerText = "Kopyalandı";
+  } catch (hata) {
+    buton.innerText = "Kopyalanamadı";
+  }
+}
+</script>
+
+</body>
+</html>
